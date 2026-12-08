@@ -1,0 +1,17 @@
+desktop.ini
+folderico-*.ico
+Thumbs.db
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/bin/
+/dist/
+/coverage/
+coverage.out
+.env
+.env.*
+!.env.example
