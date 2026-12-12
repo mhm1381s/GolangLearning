@@ -11,13 +11,16 @@ func main() {
 	var years float64
 	expectedReturnRate := 5.5
 
-	fmt. Print("Investment Amount: ")
+	// fmt. Print("Investment Amount: ")
+	outputText("Investment Amount:")
 	fmt. Scan(&investmentAmount)
-
-	fmt.Print("Expected Return Rate: ")
+	
+	// fmt.Print("Expected Return Rate: ")
+	outputText("Expected Return Rate:")
 	fmt. Scan(&expectedReturnRate)
 
-	fmt.Print("Years: ")
+	// fmt.Print("Years: ")
+	outputText("Years: ")
 	fmt. Scan(&years)
 
 	futureValue := investmentAmount * math.Pow( 1 + expectedReturnRate/100, years )
@@ -32,4 +35,11 @@ func main() {
 	// Future Value (adjusted for Inflation): %.1f`,futureValue,futureRealValue)
 	// fmt.Println("Future Value (adjusted for Inflation):", futareRealValue)
 	fmt.Print(formattedFV,formattedRFV)
+}
+
+
+
+// main اضافه کردن اولین فانکشن و استفاده از آن در تابع اصلی
+func outputText(text string){
+	fmt.Print(text)
 }
