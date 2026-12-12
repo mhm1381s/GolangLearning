@@ -24,11 +24,12 @@ func main() {
 	futureRealValue :=  futureValue / math.Pow(1 + inflationRate / 100 , years)
 
 
-	formattedFV := fmt.Sprintf("Future Value: %.1f\n", futureValue)
-	formattedRFV := fmt.Sprintf("Future Value (adjusted for Inflation) \n: %.1f",futureRealValue)
+	// formattedFV := fmt.Sprintf("Future Value: %.1f\n", futureValue)
+	// formattedRFV := fmt.Sprintf("Future Value (adjusted for Inflation) \n: %.1f",futureRealValue)
 	// outputs information
 	// fmt.Println("Future Value:", futureValue)
-	// fmt.Printf("Future Value: %.1f\nFuture Value (adjusted for Inflation): %.1f", futureValue,futureRealValue)
+	fmt.Printf(`Future Value: %.1f\n
+	Future Value (adjusted for Inflation): %.1f`,futureValue,futureRealValue)
 	// fmt.Println("Future Value (adjusted for Inflation):", futareRealValue)
-	fmt.Print(formattedFV,formattedRFV)
+	// fmt.Print(formattedFV,formattedRFV)
 }
