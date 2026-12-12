@@ -1,30 +1,57 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"math"
+)
+
+const inflationRate = 2.5
 
 func main() {
-	revenue := getUserData("Please enter the Revenue: ")
-	expenses := getUserData("Please enter the Expenses: ")
-	taxRate := getUserData("Please enter the Tax Rate: ")
+	var investmentAmount float64
+	var years float64
+	expectedReturnRate := 5.5
 
-	ebt, profit, ratio := calculateProfit(revenue, expenses, taxRate)
+	// fmt. Print("Investment Amount: ")
+	outputText("Investment Amount:")
+	fmt. Scan(&investmentAmount)
+	
+	// fmt.Print("Expected Return Rate: ")
+	outputText("Expected Return Rate:")
+	fmt. Scan(&expectedReturnRate)
 
-	fmt.Printf("Your EBT is: %.2f\n", ebt)
-	fmt.Printf("Your Profit is: %.2f\n", profit)
-	fmt.Printf("Your Ratio is: %.2f\n", ratio)
+	// fmt.Print("Years: ")
+	outputText("Years: ")
+	fmt. Scan(&years)
+
+	futureValue, futureRealValue := calculateFutureValues(investmentAmount, expectedReturnRate, years)
+	// futureValue := investmentAmount * math.Pow( 1 + expectedReturnRate/100, years )
+	// futureRealValue :=  futureValue / math.Pow(1 + inflationRate / 100 , years)
+
+
+	formattedFV := fmt.Sprintf("Future Value: %.1f\n", futureValue)
+	formattedRFV := fmt.Sprintf("Future Value (adjusted for Inflation) \n: %.1f",futureRealValue)
+	// outputs information
+	// fmt.Println("Future Value:", futureValue)
+	// fmt.Printf(`Future Value: %.1f\n
+	// Future Value (adjusted for Inflation): %.1f`,futureValue,futureRealValue)
+	// fmt.Println("Future Value (adjusted for Inflation):", futareRealValue)
+	fmt.Print(formattedFV,formattedRFV)
 }
 
-func getUserData(text string) float64 {
-	var data float64
+
+
+// main اضافه کردن اولین فانکشن و استفاده از آن در تابع اصلی
+func outputText(text string){
 	fmt.Print(text)
-	fmt.Scan(&data)
-	return data
 }
 
-func calculateProfit(revenue, expenses, taxRate float64) (float64, float64, float64) {
-	ebt := revenue - expenses
-	profit := ebt * (1 - taxRate/100)
-	ratio := ebt / profit
+// علت وجود پرانتز دوم قبل از کروشه تعیین نوع مقادیر هست که از تابع خواستیم برگردند همانند تایپ اسکریپت
+func calculateFutureValues(investmentAmount,expectedReturnRate, years float64) (fv float64, rfv float64){
+	
+	fv =  investmentAmount * math.Pow( 1 + expectedReturnRate/100, years )
+	rfv =  fv / math.Pow(1 + inflationRate / 100 , years)
 
-	return ebt, profit, ratio
+	return fv,rfv
+	// return
 }
