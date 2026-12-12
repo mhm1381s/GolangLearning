@@ -47,10 +47,11 @@ func outputText(text string){
 }
 
 // علت وجود پرانتز دوم قبل از کروشه تعیین نوع مقادیر هست که از تابع خواستیم برگردند همانند تایپ اسکریپت
-func calculateFutureValues(investmentAmount,expectedReturnRate, years float64) (float64, float64){
+func calculateFutureValues(investmentAmount,expectedReturnRate, years float64) (fv float64, rfv float64){
 	
-	fv :=  investmentAmount * math.Pow( 1 + expectedReturnRate/100, years )
-	rfv :=  fv / math.Pow(1 + inflationRate / 100 , years)
+	fv =  investmentAmount * math.Pow( 1 + expectedReturnRate/100, years )
+	rfv =  fv / math.Pow(1 + inflationRate / 100 , years)
 
 	return fv,rfv
+	// return
 }
