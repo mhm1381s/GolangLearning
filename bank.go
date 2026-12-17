@@ -20,9 +20,10 @@ func main() {
 	fmt.Print("your choice? : ")
 	fmt.Scan(&choice)
 
-	if choice == 1 {
-		fmt.Println("your Balance is", accountBalance)
-	} else if choice == 2 {
+	switch choice {
+	case 1 : 
+	fmt.Println("your Balance is", accountBalance)
+	case 2 :
 		fmt.Print("your deposit:")
 		var depositAmount float64
 		fmt.Scan(&depositAmount)
@@ -35,8 +36,9 @@ func main() {
 
 		accountBalance += depositAmount
 		fmt.Println("balance updated! New Amount :", accountBalance)
-	} else if choice == 3 {
-		fmt.Print("Withdrawal amount: ")
+	
+	case 3 : 
+	fmt.Print("Withdrawal amount: ")
 		var withdrawalAmount float64
 		fmt. Scan(&withdrawalAmount)
 
@@ -51,11 +53,12 @@ func main() {
 
 		accountBalance -= withdrawalAmount // accountBalance = accountBalance - withdrawalAmount
 		fmt. Println("Balance updated! New amount:", accountBalance)
-	} else {
+		fmt.Println("Thanks for choosing our bank")
+
+		default : 
 		fmt.Println("Goodbye")
-		// return
-		break
+		return
+		// break
 		}
-	} 
-	fmt.Println("Thanks for choosing our bank")
+	}
 }
