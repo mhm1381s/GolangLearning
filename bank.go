@@ -4,7 +4,10 @@ import "fmt"
 
 func main() {
 	var accountBalance = 1000.0
-	for i := 0 ; i < 200 ; i++ {
+
+	fmt.Println("Welcome go to the bank!")
+
+	for {
 		
 	fmt.Println("Welcome to Go Bank!")
 	fmt.Println("What do you want to do?")
@@ -48,6 +51,9 @@ func main() {
 		fmt. Println("Balance updated! New amount:", accountBalance)
 	} else {
 		fmt.Println("Goodbye")
+		// return
+		break
 		}
 	} 
+	fmt.Println("Thanks for choosing our bank")
 }
