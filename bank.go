@@ -25,18 +25,12 @@ func main() {
 		AccountBalance += depositAmount
 		fmt.Println("balance updated! New Amount :", AccountBalance)
 	} else if choice == 3 {
-		fmt.Print("your withdraw:")
-		var withdrawAmount float64
-		fmt.Scan(&withdrawAmount)
-		if withdrawAmount > 0 && withdrawAmount <= AccountBalance {
-			AccountBalance -= withdrawAmount
-			fmt.Println("withdrawal successful! New Balance:", AccountBalance)
-		} else {
-			fmt.Println("invalid amount! must be positive and <= balance")
-		}
-	} else if choice == 4 {
-		fmt.Println("Thank you for using Go Bank. Goodbye!")
+		fmt.Print("Withdrawal amount: ")
+		var withdrawalAmount float64
+		fmt. Scan(&withdrawalAmount)
+		AccountBalance -= withdrawalAmount // accountBalance = accountBalance - withdrawalAmount
+		fmt. Println("Balance updated! New amount:", AccountBalance)
 	} else {
-		fmt.Println("invalid choice! please select 1-4")
+		fmt.Println("Goodbye")
 	}
 }
