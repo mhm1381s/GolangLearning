@@ -1,6 +1,12 @@
 package main
 
 import "fmt"
+import "os"
+
+func writeBalanceToFile(balance float64) {
+	balanceText	:= fmt.Sprintf("Your balance is: %.2f\n", balance)
+	os.WriteFile("balance.txt", []byte(balanceText), 0644)
+}
 
 func main() {
 	var accountBalance = 1000.0
@@ -36,6 +42,7 @@ func main() {
 
 		accountBalance += depositAmount
 		fmt.Println("balance updated! New Amount :", accountBalance)
+		writeBalanceToFile(accountBalance)
 	
 	case 3 : 
 	fmt.Print("Withdrawal amount: ")
@@ -55,8 +62,11 @@ func main() {
 		fmt. Println("Balance updated! New amount:", accountBalance)
 		fmt.Println("Thanks for choosing our bank")
 
+		writeBalanceToFile(accountBalance)
+
 		default : 
 		fmt.Println("Goodbye")
+		fmt.Println("Thanks for choosing our bank")
 		return
 		// break
 		}
