@@ -38,6 +38,8 @@ func main() {
 		fmt.Println("ERROR")
 		fmt.Println(err)
 		fmt.Println("----------")
+		// تابع پنیک رو اضافه کردیم برای مواقعی که اصلا نمیخوایم ارور رو رفع کنیم و فایل اصلا وجود نداره مربوط به درس زمان وحشت فصل یک
+		panic("sorry i can't continue because not found a 'balance.txt' file")
 	}
 
 	fmt.Println("Welcome go to the bank!")
