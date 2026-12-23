@@ -1,9 +1,11 @@
 package main
 
-import("fmt")
+import (
+	"fmt"
+)
 
-func presentOptions(){
-	
+func presentOptions() {
+
 	fmt.Println("Welcome to Go Bank!")
 	fmt.Println("What do you want to do?")
 	fmt.Println("1. Check balance")
