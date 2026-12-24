@@ -1,7 +1,0 @@
---- Profit Calculator ---
-Revenue: 54.0
-Expenses: 42.0
-Tax Rate: 10.0%
-EBT: 12.0
-Profit: 10.8
-Ratio: 1.111
