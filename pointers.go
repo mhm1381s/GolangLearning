@@ -10,11 +10,11 @@ func main(){
 
 	fmt.Println("Age:", *agePointer)
 
-	// adultYeras := getAdultYeras(age)
-	// fmt.Println(adultYeras)
+	adultYeras := getAdultYeras(agePointer)
+	fmt.Println(adultYeras)
 }
 
-func getAdultYeras (age int) int {
+func getAdultYeras (age *int) int {
 
-	return age - 18
+	return *age - 18
 }
