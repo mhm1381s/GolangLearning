@@ -5,13 +5,16 @@ import "fmt"
 func main(){
 	age := 32 // regular variable
 
-	fmt.Println("Age:", age)
+	var agePointer *int
+	agePointer = &age
 
-	adultYeras := getAdultYeras(age)
-	fmt.Println(adultYeras)
+	fmt.Println("Age:", *agePointer)
+
+	// adultYeras := getAdultYeras(age)
+	// fmt.Println(adultYeras)
 }
 
-func getAdultYeras(age int) int {
+func getAdultYeras (age int) int {
 
 	return age - 18
 }
